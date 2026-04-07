@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GMGN OG Marker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="eyebrow">GMGN OG Marker</div>
+      <h1>本地 OG 索引</h1>
+      <p>后台定时同步 `43.134.80.187:3456`，页面只做本地匹配和自动打标。</p>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <span class="label">同步状态</span>
+        <span id="syncStatus" class="value">读取中...</span>
+      </div>
+      <div class="row">
+        <span class="label">本地条数</span>
+        <span id="indexedCount" class="value">-</span>
+      </div>
+      <div class="row">
+        <span class="label">上次同步</span>
+        <span id="lastSyncAt" class="value">-</span>
+      </div>
+      <div class="row">
+        <span class="label">服务端分页</span>
+        <span id="sourcePages" class="value">-</span>
+      </div>
+      <div class="error" id="lastError"></div>
+    </section>
+
+    <section class="actions">
+      <button id="refreshBtn" class="primary">立即同步</button>
+      <button id="reloadBtn" class="secondary">刷新状态</button>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

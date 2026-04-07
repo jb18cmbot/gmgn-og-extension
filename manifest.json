@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "GMGN OG Marker",
+  "version": "0.1.0",
+  "description": "Sync OG token data locally and mark matching tickets on gmgn.ai.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://gmgn.ai/*",
+    "http://43.134.80.187:3456/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gmgn.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "GMGN OG Marker",
+    "default_popup": "popup.html"
+  }
+}
