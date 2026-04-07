@@ -79,6 +79,10 @@ Simple control surface for:
 - last error
 - manual refresh / force sync
 
+### `export.html` / `export.js`
+
+Maintenance-only extension page for exporting the current local IndexedDB snapshot into a JSON file.
+
 ## Data Model
 
 Each normalized record contains:
@@ -157,6 +161,8 @@ The extension expects:
 
 `meta.json` is used as a lightweight version check.
 `og-index.json` contains the full extension export payload.
+
+When the local unpacked extension already holds fresher records, `export.html` can dump the current IndexedDB contents so the repository snapshot can be refreshed without the old backend API.
 
 ## Operational Assumptions
 

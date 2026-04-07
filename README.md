@@ -31,10 +31,15 @@ gmgn-og-extension/
 ├── manifest.json
 ├── background.js
 ├── content.js
+├── export.html
+├── export.js
 ├── popup.html
 ├── popup.css
 ├── popup.js
 ├── README.md
+├── data/
+│   ├── meta.json
+│   └── og-index.json
 └── docs/
     └── ARCHITECTURE.md
 ```
@@ -48,7 +53,7 @@ gmgn-og-extension/
 
 ## Runtime Flow
 
-1. `background.js` pulls metadata from the backend extension endpoints
+1. `background.js` pulls metadata from the repository static dataset
 2. Records are normalized and written into IndexedDB
 3. Lookup indexes are built in memory:
    - `ticketMap`
@@ -64,6 +69,8 @@ The extension now reads static JSON files from this repository:
 
 - `data/meta.json`
 - `data/og-index.json`
+- `export.html`
+- `export.js`
 
 Current fetch base:
 
@@ -155,7 +162,7 @@ The popup provides:
 - The extension is currently loaded as plain source files
 - Host permissions are intentionally narrow:
   - `https://gmgn.ai/*`
-  - `http://43.134.80.187:3456/*`
+  - `https://raw.githubusercontent.com/*`
 
 ## Publishing Data
 
@@ -163,6 +170,16 @@ The popup provides:
 - Update `data/og-index.json`
 - Commit and push to `main`
 - The extension will pick up the new version on the next sync window or manual refresh
+
+## Exporting Local Data
+
+If the local extension dataset is already warmer than the repository snapshot, you can export it directly from the unpacked extension:
+
+1. Open `chrome-extension://cjhoecckboeldfbopeajacjfdgockfpl/export.html`
+2. The page reads the extension IndexedDB and downloads `gmgn-og-export.json`
+3. Replace `data/og-index.json` with that file
+4. Update `data/meta.json` to the same `version`
+5. Commit and push to `main`
 
 ## Limitations
 
