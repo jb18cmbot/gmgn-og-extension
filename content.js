@@ -474,7 +474,7 @@
         applyLookup(ticketKey, lookup);
       }
     } catch (error) {
-      console.warn('[GMGN OG Marker] lookup failed', error);
+      console.warn('[找OG有力气] lookup failed', error);
     }
   }
 

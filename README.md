@@ -1,10 +1,10 @@
-# GMGN OG Marker
+# 找OG有力气
 
 Chrome MV3 extension for `gmgn.ai` that syncs a local OG token dataset and renders `OG` badges next to matching BSC token tickets.
 
 The extension is designed to keep lookups local in the page after sync:
 
-- fetch OG token records from `http://43.134.80.187:3456`
+- fetch OG token records from GitHub static JSON
 - persist the dataset into IndexedDB inside the extension
 - build in-memory lookup indexes by ticker / token name / CA
 - scan `gmgn.ai` token cards and append interactive `OG` badges
@@ -58,23 +58,23 @@ gmgn-og-extension/
 5. Extracted ticket text is normalized and sent to the background worker in batches
 6. Matching results are returned and rendered as `OG` badges
 
-## Backend Endpoints
+## Static Data Source
 
-The extension expects the backend to expose:
+The extension now reads static JSON files from this repository:
 
-- `GET /api/extension/meta`
-- `GET /api/extension/index`
+- `data/meta.json`
+- `data/og-index.json`
 
-Current base URL:
+Current fetch base:
 
 ```text
-http://43.134.80.187:3456
+https://raw.githubusercontent.com/jb18cmbot/gmgn-og-extension/main/data/
 ```
 
 Expected behavior:
 
-- `/api/extension/meta` returns a lightweight version marker
-- `/api/extension/index` returns the full extension dataset payload
+- `meta.json` returns a lightweight version marker
+- `og-index.json` returns the full extension dataset payload
 
 The current implementation uses these fields when present:
 
@@ -87,6 +87,28 @@ The current implementation uses these fields when present:
 - `twitterUrl`
 - `websiteUrl`
 - `telegramUrl`
+
+Suggested JSON shape:
+
+```json
+{
+  "version": "2026-04-07T12:00:00Z",
+  "sourcePages": 1,
+  "records": [
+    {
+      "ca": "0x...",
+      "name": "Token Name",
+      "ticker": "TICKER",
+      "image": "",
+      "marketCap": 12345,
+      "createTime": 1710000000000,
+      "twitterUrl": "",
+      "websiteUrl": "",
+      "telegramUrl": ""
+    }
+  ]
+}
+```
 
 ## Matching Rules
 
@@ -135,12 +157,18 @@ The popup provides:
   - `https://gmgn.ai/*`
   - `http://43.134.80.187:3456/*`
 
+## Publishing Data
+
+- Update `data/meta.json`
+- Update `data/og-index.json`
+- Commit and push to `main`
+- The extension will pick up the new version on the next sync window or manual refresh
+
 ## Limitations
 
-- The backend source is external to this directory
 - No icon assets are included yet
 - Matching is only as good as the synced dataset
-- The current backend URL is hard-coded
+- The current GitHub raw URL is hard-coded
 
 ## Next Improvements
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`GMGN OG Marker` is a Chrome MV3 extension that augments the `gmgn.ai` UI with locally indexed OG token matches.
+`找OG有力气` is a Chrome MV3 extension that augments the `gmgn.ai` UI with locally indexed OG token matches.
 
 The core idea is:
 
@@ -39,7 +39,7 @@ Responsibilities:
 
 Important constants:
 
-- `API_BASE = http://43.134.80.187:3456`
+- `DATA_BASE = https://raw.githubusercontent.com/jb18cmbot/gmgn-og-extension/main/data/`
 - `SYNC_INTERVAL_MINUTES = 30`
 - IndexedDB:
   - database: `gmgnOgMarker`
@@ -148,23 +148,33 @@ The content script attempts navigation in this order:
 
 This is meant to avoid full page reloads on `gmgn.ai` whenever possible.
 
+## Static Dataset Contract
+
+The extension expects:
+
+- `meta.json`
+- `og-index.json`
+
+`meta.json` is used as a lightweight version check.
+`og-index.json` contains the full extension export payload.
+
 ## Operational Assumptions
 
-- backend is reachable over plain HTTP from the browser
-- backend returns a stable dataset version marker
+- GitHub raw content is reachable from the browser
+- `meta.json` returns a stable dataset version marker
 - dataset size is small enough to fit comfortably in extension IndexedDB
 - ticket matching should happen locally for UI responsiveness
 
 ## Risks
 
-- hard-coded backend URL
+- hard-coded GitHub raw URL
 - DOM selectors may break if `gmgn.ai` changes markup
 - extension behavior depends on GMGN SPA internals remaining similar
 - no integration tests at the moment
 
 ## Suggested Future Hardening
 
-- configurable API base URL
+- configurable data source URL
 - resilient selector fallback coverage
 - explicit schema versioning for extension payloads
 - packaging and release scripts

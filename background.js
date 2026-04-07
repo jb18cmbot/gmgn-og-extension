@@ -1,4 +1,4 @@
-const API_BASE = 'http://43.134.80.187:3456';
+const DATA_BASE = 'https://raw.githubusercontent.com/jb18cmbot/gmgn-og-extension/main/data/';
 const SYNC_ALARM = 'og-sync';
 const SYNC_INTERVAL_MINUTES = 30;
 const DB_NAME = 'gmgnOgMarker';
@@ -176,7 +176,7 @@ function pickBest(records) {
 }
 
 async function fetchJson(path, params = {}) {
-  const url = new URL(path, API_BASE);
+  const url = new URL(path, DATA_BASE);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== '') {
       url.searchParams.set(key, String(value));
@@ -184,7 +184,8 @@ async function fetchJson(path, params = {}) {
   }
   const response = await fetch(url.toString(), {
     method: 'GET',
-    headers: { Accept: 'application/json' }
+    headers: { Accept: 'application/json' },
+    cache: 'no-store'
   });
   if (!response.ok) {
     throw new Error(`API ${response.status} ${url.pathname}`);
@@ -193,11 +194,11 @@ async function fetchJson(path, params = {}) {
 }
 
 async function fetchExtensionMeta() {
-  return fetchJson('/api/extension/meta');
+  return fetchJson('meta.json');
 }
 
 async function fetchExtensionIndex() {
-  return fetchJson('/api/extension/index');
+  return fetchJson('og-index.json');
 }
 
 async function runSync(reason = 'manual') {

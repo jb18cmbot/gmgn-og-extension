@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "GMGN OG Marker",
+  "name": "找OG有力气",
   "version": "0.1.0",
   "description": "Sync OG token data locally and mark matching tickets on gmgn.ai.",
   "permissions": [
@@ -10,7 +10,7 @@
   ],
   "host_permissions": [
     "https://gmgn.ai/*",
-    "http://43.134.80.187:3456/*"
+    "https://raw.githubusercontent.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -28,7 +28,7 @@
     }
   ],
   "action": {
-    "default_title": "GMGN OG Marker",
+    "default_title": "找OG有力气",
     "default_popup": "popup.html"
   }
 }
